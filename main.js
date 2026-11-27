@@ -4,13 +4,16 @@ const ico = id => `<svg><use href="#${id}"/></svg>`;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* menu */
-const menu = $('#menu'), burger = $('#burger');
-burger.onclick = () => menu.classList.toggle('open');
-$$('#menu a').forEach(a => a.onclick = () => menu.classList.remove('open'));
+const nav = $('#nav'), burger = $('#burger');
+burger.onclick = () => { const o = nav.classList.toggle('open'); o ? window.__lenis && window.__lenis.stop() : window.__lenis && window.__lenis.start() };
+$$('#menu a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); window.__lenis && window.__lenis.start() }));
+const here = location.pathname.replace(/\/$/, '');
+$$('.links a, #menu a').forEach(a => { const h = a.getAttribute('href'); if (h && h[1] !== '#' && h !== '/' && (here === h || here.startsWith(h + '/'))) a.classList.add('cur') });
 
 /* brand marquee */
 const brands = [['b1','Lumora'],['b2','Brightpath'],['b3','Kestrel'],['b4','Tidal'],['b5','Halcyon'],['b6','Fieldnote'],['b7','Oakline'],['b8','Mercer']];
-$('#logoRow').innerHTML = [...brands, ...brands].map(([g, n]) => `<span class="blogo"><svg><use href="#${g}"/></svg>${n}</span>`).join('');
+$('#logoRow') && ($('#logoRow').innerHTML = [...brands, ...brands].map(([g, n]) => `<span class="blogo"><svg><use href="#${g}"/></svg>${n}</span>`).join(''));
+if ($('#clogos')) $('#clogos').innerHTML = brands.slice(0, 6).map(([g, n]) => `<span class="blogo"><svg><use href="#${g}"/></svg>${n}</span>`).join('');
 
 /* reveal */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
@@ -22,7 +25,9 @@ const co = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersectin
 $$('[data-count]').forEach(el => co.observe(el));
 
 /* pinned scroll story */
-const pin = $('#pin'), words = $$('#pin [data-w]'), fls = $$('#pin .fl');
+const pin = $('#pin');
+if (pin) {
+const words = $$('#pin [data-w]'), fls = $$('#pin .fl');
 let phase = -1;
 function pinTick() {
  const r = pin.getBoundingClientRect(), total = pin.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -r.top / total));
@@ -35,25 +40,39 @@ function pinTick() {
 let progT;
 function animateProg() { clearInterval(progT); let v = 18; const pb = $('#pbar'), pc = $('#pct'); progT = setInterval(() => { v = Math.min(100, v + 2); pb.style.width = v + '%'; pc.textContent = v + '%'; if (v >= 100) clearInterval(progT) }, 70) }
 let pinQ = 0; addEventListener('scroll', () => { if (!pinQ) pinQ = requestAnimationFrame(() => { pinQ = 0; pinTick() }) }, { passive: true }); pinTick();
+}
 
 /* bento: task status cycling */
+if ($('#tasks')) {
 const st = [['Done', 'tag'], ['In progress', 'tag y'], ['To do', 'tag b']];
 let ti = 0;
 setInterval(() => { const rows = $$('#tasks .trow'); const r = rows[ti % 3], tag = r.querySelector('span'); const cur = st.findIndex(s => s[0] === tag.textContent); const nx = st[(cur + 2) % 3]; tag.textContent = nx[0]; tag.className = nx[1]; r.classList.add('flash'); setTimeout(() => r.classList.remove('flash'), 700); ti++ }, 2200);
 
+}
+
 /* bento: steps build in */
+if ($('#steps')) {
 const stepsEl = $('#steps');
 new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect(); $$('.step', stepsEl).forEach((s, i) => setTimeout(() => s.classList.add('on'), 250 + i * 420)) }), { threshold: .4 }).observe(stepsEl);
 
+}
+
 /* automation card highlight */
+if ($('#auto')) {
 const acs = $$('#auto .acard'); let ai = 0;
 setInterval(() => { acs.forEach((a, i) => a.classList.toggle('on', i === ai)); ai = (ai + 1) % acs.length }, 1600);
 
+}
+
 /* doc tags */
+if ($('#doc')) {
 const dts = $$('#doc .tags span'); let di = 0;
 setInterval(() => { dts.forEach((t, i) => t.classList.toggle('on', i === di)); di = (di + 1) % dts.length }, 1400);
 
+}
+
 /* testimonials */
+if ($('#tcar')) {
 const people = [
  { img: '/img/t1.jpg', co: ['b3', 'Kestrel'], q: 'Velo stood out from day one. Within a week our whole team felt more structured, more aligned and clear on what to ship next.', n: 'Daniel Okafor', r: 'Product Lead' },
  { img: '/img/t2.jpg', co: ['b7', 'Oakline'], q: 'We stopped chasing updates across five apps. Every project now has one home, and our Monday meetings got twenty minutes shorter.', n: 'Hannah Cole', r: 'Head of Operations' },
@@ -65,7 +84,10 @@ tdots.innerHTML = people.map((_, i) => `<button aria-label="Testimonial ${i + 1}
 function showT(i) { tcur = i; $$('.tc', tcar).forEach((c, k) => c.classList.toggle('on', k === i)); $$('button', tdots).forEach((d, k) => d.classList.toggle('on', k === i)); clearTimeout(tT); tT = setTimeout(() => showT((tcur + 1) % people.length), 6500) }
 $$('.tc', tcar).forEach(c => c.onclick = () => showT(+c.dataset.i)); $$('button', tdots).forEach(d => d.onclick = () => showT(+d.dataset.i)); showT(1);
 
+}
+
 /* workflow tabs */
+if ($('#wtabs')) {
 const notes = [
  { tab: 0, h: [['Monday', [['Finalise scope for v2.4 release', 1], ['Align with design on empty states', 1], ['Free up backend time', 0]]], ['Tuesday', [['Kickoff with the onboarding squad', 0]]]] },
  { tab: 1, h: [['Assigned to you', [['Review pricing page copy', 1], ['Approve launch checklist', 0], ['Reply to Ruth in #launch', 0]]], ['Due Friday', [['Ship changelog draft', 0]]]] },
@@ -79,12 +101,18 @@ function showW(i) { wcur = i; wts.forEach((t, k) => { t.classList.remove('on'); 
  clearTimeout(wT); wT = setTimeout(() => showW((wcur + 1) % 3), 6000) }
 wts.forEach(t => t.onclick = () => showW(+t.dataset.i)); showW(0);
 
+}
+
 /* impact marquee */
+if ($('#irow')) {
 const imp = [['i1', 'b2', 'Brightpath', '61%', 'Less manual effort'], ['i2', 'b5', 'Halcyon', '3.4x', 'Return in year one'], ['i3', 'b3', 'Kestrel', '47%', 'Lower operational overhead'], ['i4', 'b1', 'Lumora', '11hrs', 'Saved per person each week'], ['i5', 'b8', 'Mercer', '94%', 'Team adoption rate'], ['i6', 'b4', 'Tidal', '38%', 'Faster delivery']];
 const card = ([im, g, c, v, l]) => `<div class="ic"><img src="/img/${im}.jpg" alt="" loading="lazy"><span class="co"><svg><use href="#${g}"/></svg>${c}</span><div class="v"><b>${v}</b><span>${l}</span></div></div>`;
 $('#irow').innerHTML = [...imp, ...imp].map(card).join('');
 
+}
+
 /* integrations: invented app glyphs */
+if ($('#gr1')) {
 const apps = [
  '<svg viewBox="0 0 28 28"><rect x="3" y="3" width="10" height="10" rx="3" fill="#00F6A9"/><rect x="15" y="15" width="10" height="10" rx="3" fill="#111113"/><rect x="15" y="3" width="10" height="10" rx="5" fill="#A2B6BD"/></svg>',
  '<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11" fill="#ff7a59"/><path d="M8 14h12M14 8v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
@@ -100,42 +128,50 @@ const apps = [
 const row = (off) => Array.from({ length: 28 }, (_, i) => (i + off) % 3 === 0 ? `<span class="app e"></span>` : `<span class="app">${apps[(i * 3 + off) % apps.length]}</span>`).join('');
 $('#gr1').innerHTML = row(0); $('#gr2').innerHTML = row(1);
 
-/* blog */
-const posts = [
- { img: '/img/b0.jpg', cat: 'Featured', d: 'Mar 4, 2026', t: '6 min read', h: 'Why busy teams still miss deadlines', b: ['From the outside, a busy team and a productive team look exactly the same. Calendars are full, channels are loud and everyone is working hard. The difference only shows up at the end of the quarter.', 'Busyness grows when the next step is unclear. People fill the gap with meetings, check ins and status updates, which feel like progress but rarely move the work forward.', 'The teams that ship on time make three things visible: who owns each piece of work, what is blocked right now, and what done actually looks like. When those three answers live in one place, the noise drops and momentum returns.', 'Start small. Pick one recurring project, give it a single home and agree on what a finished task means. Most teams feel the difference within two weeks.'] },
- { img: '/img/b1.jpg', cat: 'Leadership', d: 'Feb 18, 2026', t: '8 min read', h: 'Why good strategies fade and how leaders keep them alive', b: ['Most strategies do not fail because they are wrong. They fail because teams slowly lose their connection to them as daily work takes over.', 'A strategy that lives in a slide deck is forgotten by the second sprint. A strategy that shows up in how work is planned, tagged and reviewed stays alive by default.', 'Tie every project to one of a few clear goals, revisit those goals in your weekly rhythm, and celebrate work that moved them. Repetition is what turns direction into habit.'] },
- { img: '/img/b2.jpg', cat: 'Operations', d: 'Feb 2, 2026', t: '12 min read', h: 'How small delays quietly slow down growing teams', b: ['Operational drag rarely arrives all at once. It builds through unclear ownership, repeated work and updates that live in too many places.', 'Each delay feels small on its own. Together they can cost a growing team several days every month.', 'Spot it early by tracking how long work waits between steps, not just how long it takes to do. Then remove one handoff at a time, starting with the one that waits the longest.'] },
- { img: '/img/b3.jpg', cat: 'Productivity', d: 'Jan 20, 2026', t: '7 min read', h: 'The weekly review that keeps every project on track', b: ['A good weekly review takes thirty minutes and saves hours. It is the moment the team looks up from the work and checks that it still points in the right direction.', 'Keep it simple: what shipped, what is blocked, and what matters most next week. Write the answers where everyone can see them.', 'Over time the review becomes the heartbeat of the team, a steady rhythm that keeps small problems from becoming big ones.'] }
-];
-$('#bgrid').innerHTML = posts.slice(1).map((p, i) => `<button class="bpost reveal in" data-post="${i + 1}"><div class="im"><img src="${p.img}" alt="" loading="lazy"><span class="cat">${p.cat}</span></div><div class="meta"><span>${p.d}</span><span>${p.t}</span></div><h4>${p.h}</h4><p>${p.b[0]}</p><span class="more">Read more ${ico('chev')}</span></button>`).join('');
+}
+
+/* testimonials arrows on mobile */
+const tcarEl = $('#tcar');
+if (tcarEl) { const prev = document.createElement('div'); prev.className = 'tarr'; prev.innerHTML = '<button aria-label="Previous">‹</button><button aria-label="Next">›</button>'; tcarEl.after(prev); const bs = $$('button', prev); bs[0].onclick = () => $$('#tdots button')[(($$('#tdots button').findIndex(b => b.classList.contains('on'))) + 2) % 3].click(); bs[1].onclick = () => $$('#tdots button')[(($$('#tdots button').findIndex(b => b.classList.contains('on'))) + 1) % 3].click() }
+
+/* mobile workflow: each step gets its own image */
+if ($('#wtabs')) { $$('#wtabs .wt').forEach((t, i) => { const m = document.createElement('div'); m.className = 'wmob'; m.innerHTML = `<img src="${$$('.wimg img')[i].getAttribute('src')}" alt="" loading="lazy">`; t.appendChild(m) }) }
+
+/* headings fill word by word as they scroll in */
+const fxs = $$('.fx');
+fxs.forEach(h => { h.innerHTML = h.innerHTML.split(/(<br>)/).map(p => p === '<br>' ? p : p.split(' ').filter(Boolean).map(w => `<span>${w}</span>`).join(' ')).join('') });
+let fq = 0;
+const fill = () => { fq = 0; fxs.forEach(h => { const r = h.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return; const p = Math.min(1, Math.max(0, (innerHeight * .92 - r.top) / (innerHeight * .4))), ws = $$('span', h), n = Math.round(p * ws.length); ws.forEach((w, i) => w.classList.toggle('on', i < n)) }) };
+if (fxs.length) { addEventListener('scroll', () => { if (!fq) fq = requestAnimationFrame(fill) }, { passive: true }); fill() }
 
 /* faq */
-const faqs = [
- ['What kind of teams is Velo built for?', 'Velo is built for B2B teams that need more than a task list. Operations, product, strategy and cross functional teams who juggle several projects and people get the most from it.'],
- ['Can I use Velo alongside my existing tools?', 'Yes. Velo connects with the tools your team already uses for chat, files and calendars. Most teams start by moving one workflow into Velo and grow from there.'],
- ['Do I need technical skills to set it up?', 'Not at all. Workspaces, automations and views need no code. If you can sketch a process on a whiteboard, you can build it in Velo.'],
- ['How customisable are workspaces and views?', 'Very. Each workspace can follow your own process. You choose how tasks are grouped, what is visible and how progress is tracked.'],
- ['Is our data secure?', 'Yes. Velo uses strong encryption with role based access, so you decide who can see and edit what. It is built with the security needs of growing companies in mind.']
-];
-$('#qa').innerHTML = faqs.map(([q, a], i) => `<div class="qa ${i === 0 ? 'on' : ''}"><button aria-expanded="${i === 0}">${q}<i></i></button><div class="ans"><div><p>${a}</p></div></div></div>`).join('');
-$$('.qa button').forEach(b => b.onclick = () => { const it = b.parentElement, was = it.classList.contains('on'); $$('.qa').forEach(x => { x.classList.remove('on'); x.querySelector('button').setAttribute('aria-expanded', 'false') }); if (!was) { it.classList.add('on'); b.setAttribute('aria-expanded', 'true') } });
+$$('.qa button').forEach(b => b.onclick = () => { const it = b.parentElement, was = it.classList.contains('on'); $$('.qa').forEach(x => { x.classList.remove('on'); x.querySelector('button').setAttribute('aria-expanded', 'false') }); if (!was) { it.classList.add('on'); b.setAttribute('aria-expanded', 'true') } setTimeout(() => window.__lenis && window.__lenis.resize(), 450) });
 
-/* modal */
-const ov = $('#ov'), mod = $('#mod');
-function open(html, wide) { mod.className = 'mod' + (wide ? ' wide' : ''); mod.innerHTML = `<button class="x" aria-label="Close">${ico('x')}</button>` + html; ov.classList.add('open'); mod.scrollTop = 0; $('.x', mod).onclick = close; document.body.style.overflow = 'hidden'; window.__lenis&&window.__lenis.stop(); }
-function close() { ov.classList.remove('open'); document.body.style.overflow = ''; window.__lenis&&window.__lenis.start(); }
-ov.onclick = e => { if (e.target === ov) close() }; addEventListener('keydown', e => e.key === 'Escape' && close());
-function demo() {
- open(`<span class="pill">Contact us</span><h3>Talk to the Velo team.</h3><p>Tell us a little about your team and we will get back to you within one business day.</p>
- <form id="df" novalidate><label class="fld"><span>Full name</span><input name="n" autocomplete="name"></label><label class="fld"><span>Work email</span><input name="e" type="email" autocomplete="email"></label><label class="fld"><span>Team size</span><select name="s"><option>1 to 10</option><option selected>11 to 50</option><option>51 to 200</option><option>200+</option></select></label><label class="fld"><span>How can we help?</span><input name="m" placeholder="A demo, pricing, a question"></label><div class="err" id="de"></div><button class="btn btn-k" style="width:100%;justify-content:center;height:46px">Send message</button></form>`);
- $('#df').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), n = f.get('n').trim(), em = f.get('e').trim();
-  if (!n) return $('#de').textContent = 'Please add your name.'; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return $('#de').textContent = 'Please use a valid work email.';
-  mod.innerHTML = `<button class="x" aria-label="Close">${ico('x')}</button><div class="done"><div class="ck">${ico('tick')}</div><h3>Thanks, ${n.split(' ')[0]}.</h3><p style="color:var(--mutD)">We will reply to ${em} within one business day.</p><button class="btn btn-k" id="dok" style="margin-top:8px">Done</button></div>`; $('.x', mod).onclick = close; $('#dok').onclick = close };
+/* pricing billing toggle */
+$$('#bill button').forEach(b => b.onclick = () => { $$('#bill button').forEach(x => x.classList.toggle('on', x === b)); const y = b.dataset.b === 'y'; $$('.plan .m').forEach(m => { m.classList.add('swap'); setTimeout(() => { m.textContent = y ? m.dataset.y : m.dataset.m; m.classList.remove('swap') }, 180) }) });
+
+/* blog filters and load more */
+const bl = $('#bl');
+if (bl) {
+ let cat = '', shown = 3; const posts = $$('.bpost', bl), more = $('#more');
+ const apply = () => { const list = posts.filter(p => !cat || p.dataset.cat === cat); posts.forEach(p => p.style.display = 'none'); list.forEach((p, i) => { if (i < shown) { p.style.display = ''; p.classList.add('in') } }); more.style.display = list.length > shown ? '' : 'none'; window.__lenis && window.__lenis.resize() };
+ $$('#cats button').forEach(b => b.onclick = () => { $$('#cats button').forEach(x => x.classList.toggle('on', x === b)); cat = b.dataset.c; shown = 3; apply() });
+ more.onclick = () => { shown += 3; apply() }; apply();
 }
-document.addEventListener('click', e => { const d = e.target.closest('[data-demo]'); if (d) { e.preventDefault(); menu.classList.remove('open'); demo() }
- const p = e.target.closest('[data-post]'); if (p) { const x = posts[+p.dataset.post]; open(`<div class="art"><span class="meta">${x.cat} · ${x.d} · ${x.t}</span><h3>${x.h}</h3><img src="${x.img}" alt="">${x.b.map(t => `<p>${t}</p>`).join('')}</div>`, true) }
- const l = e.target.closest('[data-legal]'); if (l) { const t = l.dataset.legal === 'terms'; open(`<h3>${t ? 'Terms of service' : 'Privacy policy'}</h3><p>${t ? 'By using Velo you agree to use your workspace lawfully and to keep your account details safe. Paid plans renew monthly until cancelled, and you can export your data at any time.' : 'We collect only what we need to run your workspace. Your data is encrypted, never sold, and you can ask for a copy or full deletion at any time by contacting our team.'}</p>`) } });
+
+/* table of contents highlight */
+const tocLinks = $$('.toc nav a');
+if (tocLinks.length) { const heads = tocLinks.map(a => $(a.getAttribute('href'))); const tio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = heads.indexOf(e.target); tocLinks.forEach((a, k) => a.classList.toggle('on', k === i)) } }), { rootMargin: '-20% 0px -70% 0px' }); heads.forEach(h => h && tio.observe(h)) }
+
+/* contact form */
+const cf = $('#cform form');
+if (cf) cf.onsubmit = e => { e.preventDefault(); const f = new FormData(cf), err = $('.err', cf), em = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+ if (!f.get('fn').trim() || !f.get('ln').trim()) return err.textContent = 'Please add your first and last name.';
+ if (!em.test(f.get('e').trim())) return err.textContent = 'Please use a valid work email.';
+ if (!f.get('c').trim()) return err.textContent = 'Please add your company name.';
+ if (!f.get('r')) return err.textContent = 'Please choose your role.';
+ err.textContent = ''; $('#cform').classList.add('sent') };
 
 /* newsletter */
-$('#newsF').onsubmit = e => { e.preventDefault(); const v = e.target.querySelector('input').value.trim(); const ok = $('#newsOk'); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { ok.style.display = 'block'; ok.style.color = '#c0392b'; ok.textContent = 'Please enter a valid email.'; return } ok.style.color = ''; ok.textContent = 'You are on the list. Thanks for subscribing.'; ok.style.display = 'block'; e.target.reset() };
+$$('.newsF').forEach(f => f.onsubmit = e => { e.preventDefault(); const v = f.querySelector('input').value.trim(), ok = f.parentElement.querySelector('.ok'); ok.style.display = 'block'; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { ok.style.color = '#c0392b'; ok.textContent = 'Please enter a valid email.'; return } ok.style.color = ''; ok.textContent = 'You are on the list. Thanks for subscribing.'; f.reset() });
 })();

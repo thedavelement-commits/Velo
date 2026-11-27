@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Blog · Velo</title>
+<meta name="description" content="Insights on building faster workflows for modern teams.">
+<meta name="theme-color" content="#111113">
+<meta property="og:title" content="Velo · The workspace for fast, connected workflows">
+<meta property="og:description" content="Organise information, automate routine work and move together in one flexible workspace.">
+<meta property="og:image" content="/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/pages.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="mark" viewBox="0 0 24 24"><path fill="currentColor" d="M2 2h7.5v7.5H2z"/><path fill="currentColor" d="M22 2h-7.5v4A8.5 8.5 0 0 1 6 14.5H2V22h4A16 16 0 0 0 22 6z"/></symbol>
+ <symbol id="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+ <symbol id="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+ <symbol id="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8 12.3 2.7 2.7L16 9.5"/></symbol>
+ <symbol id="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+ <symbol id="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></symbol>
+ <symbol id="bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+ <symbol id="srch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+ <symbol id="trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+ <symbol id="send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+ <symbol id="chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+ <symbol id="build" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></symbol>
+ <symbol id="target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+ <symbol id="plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></symbol>
+ <symbol id="news" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></symbol>
+ <symbol id="chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+ <symbol id="card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <!-- invented brand glyphs -->
+ <symbol id="b1" viewBox="0 0 24 24"><circle cx="8" cy="12" r="6" fill="currentColor"/><circle cx="16" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+ <symbol id="b2" viewBox="0 0 24 24"><path fill="currentColor" d="M3 20 12 4l9 16h-5l-4-7-4 7z"/></symbol>
+ <symbol id="b3" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h7v7H4zM13 13h7v7h-7z"/><path fill="none" stroke="currentColor" stroke-width="2.4" d="M14.2 5.2h4.6v4.6h-4.6zM5.2 14.2h4.6v4.6H5.2z"/></symbol>
+ <symbol id="b4" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></symbol>
+ <symbol id="b5" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20V2z"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="b6" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 14.5 9.5 22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></symbol>
+ <symbol id="b7" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path fill="currentColor" d="M8 8h3v8H8zM13 11h3v5h-3z"/></symbol>
+ <symbol id="b8" viewBox="0 0 24 24"><path fill="currentColor" d="M4 20V4l8 8 8-8v16h-4v-7l-4 4-4-4v7z"/></symbol>
+</svg>
+<header class="nav" id="nav">
+ <div class="wrap">
+  <a href="/" class="logo" aria-label="Velo home"><svg><use href="#mark"/></svg>Velo</a>
+  <nav class="links"><a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/blog">Blog</a><a href="/contact">Contact</a></nav>
+  <div class="right"><a class="btn btn-w" href="/contact">Book a demo</a><button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button></div>
+ </div>
+ <div class="menu" id="menu"><a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/blog">Blog</a><a href="/contact">Contact</a><a class="btn btn-g" href="/contact">Book a demo</a></div>
+</header>
+<main id="top">
+<section class="dark frame phero left"><div class="wrap">
+ <span class="pill reveal"><svg><use href="#news"/></svg>Blog</span>
+ <h1 class="reveal">Insights on building faster workflows for modern teams</h1>
+ <p class="reveal">Practical systems and coordination ideas that help teams stay focused and keep moving.</p>
+ <a class="bfeat reveal" href="/blog/why-busy-teams-still-miss-deadlines"><div class="im"><img src="/img/b0.jpg" alt="" loading="lazy"></div><div class="tx"><small>Featured post</small><h3>Why busy teams still miss deadlines</h3><p>Activity and progress look the same from the outside, yet they lead to very different results. Here is how teams close the gap between motion and momentum.</p><span class="more">Read more <svg><use href="#chev"/></svg></span></div></a>
+</div></section>
+<section class="sec bloglist"><div class="wrap">
+ <div class="cats reveal" id="cats"><button class="on" data-c="">All</button><button class="" data-c="Operations">Operations</button><button class="" data-c="Leadership">Leadership</button><button class="" data-c="Planning">Planning</button><button class="" data-c="Collaboration">Collaboration</button></div>
+ <div class="bgrid light" id="bl"><a class="bpost reveal" href="/blog/why-good-strategies-fade" data-cat="Leadership"><div class="im"><img src="/img/b1.jpg" alt="" loading="lazy"><span class="cat">Leadership</span></div><div class="meta"><span>Feb 18, 2026</span><span>8 min read</span></div><h4>Why good strategies fade and how leaders keep them alive</h4><p>Most strategies do not fail because they are wrong. They fail because teams slowly lose their connection to them as daily work takes over.</p><span class="more">Read more <svg><use href="#chev"/></svg></span></a><a class="bpost reveal" href="/blog/how-small-delays-slow-growing-teams" data-cat="Operations"><div class="im"><img src="/img/b2.jpg" alt="" loading="lazy"><span class="cat">Operations</span></div><div class="meta"><span>Feb 2, 2026</span><span>12 min read</span></div><h4>How small delays quietly slow down growing teams</h4><p>Operational drag rarely arrives all at once. It builds through unclear ownership, repeated work and updates that live in too many places.</p><span class="more">Read more <svg><use href="#chev"/></svg></span></a><a class="bpost reveal" href="/blog/the-weekly-review-that-keeps-projects-on-track" data-cat="Planning"><div class="im"><img src="/img/b3.jpg" alt="" loading="lazy"><span class="cat">Planning</span></div><div class="meta"><span>Jan 20, 2026</span><span>7 min read</span></div><h4>The weekly review that keeps every project on track</h4><p>A good weekly review takes thirty minutes and saves hours. It is the moment the team looks up from the work and checks the direction.</p><span class="more">Read more <svg><use href="#chev"/></svg></span></a><a class="bpost reveal" href="/blog/the-real-reason-teams-lose-momentum" data-cat="Collaboration"><div class="im"><img src="/img/i1.jpg" alt="" loading="lazy"><span class="cat">Collaboration</span></div><div class="meta"><span>Jan 8, 2026</span><span>6 min read</span></div><h4>The real reason teams lose momentum and how to rebuild it</h4><p>Momentum rarely disappears overnight. It erodes slowly through unclear goals, shifting priorities and too many open threads.</p><span class="more">Read more <svg><use href="#chev"/></svg></span></a><a class="bpost reveal" href="/blog/a-planning-rhythm-your-team-follows" data-cat="Planning"><div class="im"><img src="/img/i3.jpg" alt="" loading="lazy"><span class="cat">Planning</span></div><div class="meta"><span>Dec 14, 2025</span><span>6 min read</span></div><h4>How to build a planning rhythm your team actually follows</h4><p>A strong planning rhythm keeps teams aligned without adding meetings. Here is a simple structure that sticks.</p><span class="more">Read more <svg><use href="#chev"/></svg></span></a><a class="bpost reveal" href="/blog/the-cost-of-slow-decisions" data-cat="Leadership"><div class="im"><img src="/img/i6.jpg" alt="" loading="lazy"><span class="cat">Leadership</span></div><div class="meta"><span>Dec 8, 2025</span><span>6 min read</span></div><h4>The real impact of slow decision making in growing teams</h4><p>Slow decisions rarely look like a problem until a whole quarter has drifted. Here is how to speed them up without losing quality.</p><span class="more">Read more <svg><use href="#chev"/></svg></span></a></div>
+ <div class="lm"><button class="btn btn-k" id="more">Load more posts</button></div>
+</div></section>
+<section class="sec" id="faq">
+ <div class="wrap faq">
+  <div class="l"><span class="pill reveal"><svg><use href="#chat"/></svg>FAQ</span><h2 class="reveal fx">Common questions, straight answers</h2><p class="reveal">Have a question that is not covered here? Reach out and we will reply within one business day.</p><a class="btn btn-k reveal" href="/contact">Contact us</a></div>
+  <div class="r reveal" id="qa"><div class="qa on"><button aria-expanded="true">What kind of teams is Velo built for?<i></i></button><div class="ans"><div><p>Velo is built for B2B teams that need more than a task list. Operations, product, strategy and cross functional teams who juggle several projects and people get the most from it.</p></div></div></div><div class="qa"><button aria-expanded="false">Can I use Velo alongside my existing tools?<i></i></button><div class="ans"><div><p>Yes. Velo connects with the tools your team already uses for chat, files and calendars. Most teams start by moving one workflow into Velo and grow from there.</p></div></div></div><div class="qa"><button aria-expanded="false">Do I need technical skills to set it up?<i></i></button><div class="ans"><div><p>Not at all. Workspaces, automations and views need no code. If you can sketch a process on a whiteboard, you can build it in Velo.</p></div></div></div><div class="qa"><button aria-expanded="false">How customisable are workspaces and views?<i></i></button><div class="ans"><div><p>Very. Each workspace can follow your own process. You choose how tasks are grouped, what is visible and how progress is tracked.</p></div></div></div><div class="qa"><button aria-expanded="false">Is our data secure?<i></i></button><div class="ans"><div><p>Yes. Velo uses strong encryption with role based access, so you decide who can see and edit what. It is built with the security needs of growing companies in mind.</p></div></div></div></div>
+ </div>
+</section>
+<section class="dark frame cta">
+ <svg class="shape" style="width:520px;height:520px;right:-120px;top:-60px;color:#fff"><use href="#mark"/></svg>
+ <div class="wrap">
+  <h2 class="reveal">Less tool switching.<br>More real progress.</h2>
+  <p class="reveal">Velo brings your team's work, knowledge and workflows into one place, so nothing falls through the cracks.</p>
+  <div class="reveal"><a class="btn btn-g" href="/contact">Start your free trial <svg><use href="#chev"/></svg></a></div>
+  <div class="notes reveal"><span><svg><use href="#card"/></svg>No credit card</span><span><svg><use href="#clock"/></svg>14 day free trial</span></div>
+  <div class="fcard reveal">
+   <div class="ftop">
+    <svg class="fmark"><use href="#mark"/></svg>
+    <div class="fcol"><h6>Company</h6><a href="/">Home</a><a href="/pricing">Pricing</a><a href="/blog">Blog</a><a href="/contact">Contact</a></div>
+    <div class="fcol"><h6>Legal</h6><a href="/legal/terms-of-service">Terms of service</a><a href="/legal/privacy-policy">Privacy policy</a></div>
+    <div class="fcol news"><h6>Newsletter</h6><form class="newsF" novalidate><input type="email" placeholder="Your email" aria-label="Your email" required><button class="s" aria-label="Subscribe"><svg><use href="#send"/></svg></button></form><small>By subscribing you agree to our <a href="/legal/terms-of-service">Terms</a> and <a href="/legal/privacy-policy">Privacy policy</a>.</small><div class="ok">You are on the list. Thanks for subscribing.</div></div>
+   </div>
+   <div class="fmid"><h3>A modern workspace for fast, connected workflows</h3><a class="btn btn-k" href="/contact">Start building</a></div>
+   <div class="fbot"><span>© 2026 Velo. All rights reserved.</span><span>Designed by <a href="https://elementa-studio.vercel.app" target="_blank" rel="noopener">Elementa Studio</a></span><span class="soc"><a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.7 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.5 4.7H5.7z"/></svg></a><a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a></span></div>
+  </div>
+ </div>
+</section>
+</main>
+<script src="/lenis.min.js"></script>
+<script src="/smooth.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>
