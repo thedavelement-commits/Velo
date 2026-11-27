@@ -339,3 +339,10 @@ h1,h2,h3{font-weight:400;letter-spacing:-.035em;margin:0}
 .cta .notes{flex-direction:column;align-items:center;gap:8px}
 .fmid h3{font-size:26px}
 }
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis.lenis-stopped{overflow:clip}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.logos .row,.irow,.grow{will-change:transform}
+.fl,.step,.reveal{will-change:opacity,transform}
+.reveal.in{will-change:auto}

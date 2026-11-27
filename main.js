@@ -34,7 +34,7 @@ function pinTick() {
 }
 let progT;
 function animateProg() { clearInterval(progT); let v = 18; const pb = $('#pbar'), pc = $('#pct'); progT = setInterval(() => { v = Math.min(100, v + 2); pb.style.width = v + '%'; pc.textContent = v + '%'; if (v >= 100) clearInterval(progT) }, 70) }
-addEventListener('scroll', pinTick, { passive: true }); pinTick();
+let pinQ = 0; addEventListener('scroll', () => { if (!pinQ) pinQ = requestAnimationFrame(() => { pinQ = 0; pinTick() }) }, { passive: true }); pinTick();
 
 /* bento: task status cycling */
 const st = [['Done', 'tag'], ['In progress', 'tag y'], ['To do', 'tag b']];
@@ -122,19 +122,19 @@ $$('.qa button').forEach(b => b.onclick = () => { const it = b.parentElement, wa
 
 /* modal */
 const ov = $('#ov'), mod = $('#mod');
-function open(html, wide) { mod.className = 'mod' + (wide ? ' wide' : ''); mod.innerHTML = `<button class="x" aria-label="Close">${ico('x')}</button>` + html; ov.classList.add('open'); mod.scrollTop = 0; $('.x', mod).onclick = close; document.body.style.overflow = 'hidden' }
-function close() { ov.classList.remove('open'); document.body.style.overflow = '' }
+function open(html, wide) { mod.className = 'mod' + (wide ? ' wide' : ''); mod.innerHTML = `<button class="x" aria-label="Close">${ico('x')}</button>` + html; ov.classList.add('open'); mod.scrollTop = 0; $('.x', mod).onclick = close; document.body.style.overflow = 'hidden'; window.__lenis&&window.__lenis.stop(); }
+function close() { ov.classList.remove('open'); document.body.style.overflow = ''; window.__lenis&&window.__lenis.start(); }
 ov.onclick = e => { if (e.target === ov) close() }; addEventListener('keydown', e => e.key === 'Escape' && close());
 function demo() {
- open(`<span class="pill">Book a demo</span><h3>See Velo with your own workflow.</h3><p>Tell us a little about your team and we will set up a 30 minute walkthrough.</p>
- <form id="df" novalidate><label class="fld"><span>Full name</span><input name="n" autocomplete="name"></label><label class="fld"><span>Work email</span><input name="e" type="email" autocomplete="email"></label><label class="fld"><span>Team size</span><select name="s"><option>1 to 10</option><option selected>11 to 50</option><option>51 to 200</option><option>200+</option></select></label><div class="err" id="de"></div><button class="btn btn-k" style="width:100%;justify-content:center;height:46px">Request my demo</button></form>`);
+ open(`<span class="pill">Contact us</span><h3>Talk to the Velo team.</h3><p>Tell us a little about your team and we will get back to you within one business day.</p>
+ <form id="df" novalidate><label class="fld"><span>Full name</span><input name="n" autocomplete="name"></label><label class="fld"><span>Work email</span><input name="e" type="email" autocomplete="email"></label><label class="fld"><span>Team size</span><select name="s"><option>1 to 10</option><option selected>11 to 50</option><option>51 to 200</option><option>200+</option></select></label><label class="fld"><span>How can we help?</span><input name="m" placeholder="A demo, pricing, a question"></label><div class="err" id="de"></div><button class="btn btn-k" style="width:100%;justify-content:center;height:46px">Send message</button></form>`);
  $('#df').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), n = f.get('n').trim(), em = f.get('e').trim();
   if (!n) return $('#de').textContent = 'Please add your name.'; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return $('#de').textContent = 'Please use a valid work email.';
-  mod.innerHTML = `<button class="x" aria-label="Close">${ico('x')}</button><div class="done"><div class="ck">${ico('tick')}</div><h3>Thanks, ${n.split(' ')[0]}.</h3><p style="color:var(--mutD)">We will email ${em} within one business day to find a time that suits your team.</p><button class="btn btn-k" id="dok" style="margin-top:8px">Done</button></div>`; $('.x', mod).onclick = close; $('#dok').onclick = close };
+  mod.innerHTML = `<button class="x" aria-label="Close">${ico('x')}</button><div class="done"><div class="ck">${ico('tick')}</div><h3>Thanks, ${n.split(' ')[0]}.</h3><p style="color:var(--mutD)">We will reply to ${em} within one business day.</p><button class="btn btn-k" id="dok" style="margin-top:8px">Done</button></div>`; $('.x', mod).onclick = close; $('#dok').onclick = close };
 }
 document.addEventListener('click', e => { const d = e.target.closest('[data-demo]'); if (d) { e.preventDefault(); menu.classList.remove('open'); demo() }
  const p = e.target.closest('[data-post]'); if (p) { const x = posts[+p.dataset.post]; open(`<div class="art"><span class="meta">${x.cat} · ${x.d} · ${x.t}</span><h3>${x.h}</h3><img src="${x.img}" alt="">${x.b.map(t => `<p>${t}</p>`).join('')}</div>`, true) }
- const l = e.target.closest('[data-legal]'); if (l) { const t = l.dataset.legal === 'terms'; open(`<h3>${t ? 'Terms of service' : 'Privacy policy'}</h3><p>${t ? 'Velo is a concept product created to show a complete SaaS website. There is no live service, so no terms apply to its use.' : 'This concept site does not store personal data. Forms on this page show a confirmation in your browser and nothing is sent anywhere.'}</p>`) } });
+ const l = e.target.closest('[data-legal]'); if (l) { const t = l.dataset.legal === 'terms'; open(`<h3>${t ? 'Terms of service' : 'Privacy policy'}</h3><p>${t ? 'By using Velo you agree to use your workspace lawfully and to keep your account details safe. Paid plans renew monthly until cancelled, and you can export your data at any time.' : 'We collect only what we need to run your workspace. Your data is encrypted, never sold, and you can ask for a copy or full deletion at any time by contacting our team.'}</p>`) } });
 
 /* newsletter */
 $('#newsF').onsubmit = e => { e.preventDefault(); const v = e.target.querySelector('input').value.trim(); const ok = $('#newsOk'); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { ok.style.display = 'block'; ok.style.color = '#c0392b'; ok.textContent = 'Please enter a valid email.'; return } ok.style.color = ''; ok.textContent = 'You are on the list. Thanks for subscribing.'; ok.style.display = 'block'; e.target.reset() };
