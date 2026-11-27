@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Velo · The workspace for fast, connected workflows</title>
+<meta name="description" content="Velo helps teams organise information, automate routine work and move together in one flexible workspace.">
+<meta name="theme-color" content="#111113">
+<meta property="og:title" content="Velo · The workspace for fast, connected workflows">
+<meta property="og:description" content="Organise information, automate routine work and move together in one flexible workspace.">
+<meta property="og:image" content="/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="mark" viewBox="0 0 24 24"><path fill="currentColor" d="M2 2h7.5v7.5H2z"/><path fill="currentColor" d="M22 2h-7.5v4A8.5 8.5 0 0 1 6 14.5H2V22h4A16 16 0 0 0 22 6z"/></symbol>
+ <symbol id="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+ <symbol id="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+ <symbol id="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8 12.3 2.7 2.7L16 9.5"/></symbol>
+ <symbol id="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+ <symbol id="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></symbol>
+ <symbol id="bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+ <symbol id="srch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+ <symbol id="trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+ <symbol id="send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+ <symbol id="chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+ <symbol id="build" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></symbol>
+ <symbol id="target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+ <symbol id="plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></symbol>
+ <symbol id="news" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></symbol>
+ <symbol id="chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+ <symbol id="card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <!-- invented brand glyphs -->
+ <symbol id="b1" viewBox="0 0 24 24"><circle cx="8" cy="12" r="6" fill="currentColor"/><circle cx="16" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+ <symbol id="b2" viewBox="0 0 24 24"><path fill="currentColor" d="M3 20 12 4l9 16h-5l-4-7-4 7z"/></symbol>
+ <symbol id="b3" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h7v7H4zM13 13h7v7h-7z"/><path fill="none" stroke="currentColor" stroke-width="2.4" d="M14.2 5.2h4.6v4.6h-4.6zM5.2 14.2h4.6v4.6H5.2z"/></symbol>
+ <symbol id="b4" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></symbol>
+ <symbol id="b5" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20V2z"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="b6" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 14.5 9.5 22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></symbol>
+ <symbol id="b7" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path fill="currentColor" d="M8 8h3v8H8zM13 11h3v5h-3z"/></symbol>
+ <symbol id="b8" viewBox="0 0 24 24"><path fill="currentColor" d="M4 20V4l8 8 8-8v16h-4v-7l-4 4-4-4v7z"/></symbol>
+</svg>
+
+<header class="nav">
+ <div class="wrap">
+  <a href="#top" class="logo" aria-label="Velo home"><svg><use href="#mark"/></svg>Velo</a>
+  <nav class="links"><a href="#features">Features</a><a href="#impact">Impact</a><a href="#blog">Blog</a><a href="#faq">FAQ</a></nav>
+  <div class="right"><button class="btn btn-w" data-demo>Book a demo</button><button class="burger" id="burger" aria-label="Menu"><i></i></button></div>
+ </div>
+</header>
+<div class="menu" id="menu"><a href="#features">Features</a><a href="#impact">Impact</a><a href="#blog">Blog</a><a href="#faq">FAQ</a><button class="btn btn-g" data-demo>Book a demo</button></div>
+
+<main id="top">
+<section class="dark frame">
+ <div class="wrap hero">
+  <div class="eyebrow reveal">Used by fast moving B2B teams</div>
+  <h1 class="reveal">The workspace for fast, connected workflows.</h1>
+  <p class="sub reveal">Velo helps teams organise information, automate routine work and move together, all in one flexible workspace.</p>
+  <div class="ctas reveal"><button class="btn btn-g" data-demo>Get started <svg><use href="#chev"/></svg></button><a class="btn btn-d" href="#features">Explore features</a></div>
+  <div class="rating reveal"><span class="st">★★★★★</span><i></i><span>Workflow tool of the year 2026 by</span><b>Fieldnote</b></div>
+  <div class="hcards">
+   <div class="hcard photo reveal"><img src="/img/hero.jpg" alt="Smiling team lead checking updates on her phone" fetchpriority="high"><div class="txt"><h3>Move work without the waiting.</h3><p>Bring teams, tools and updates into one connected workspace.</p></div></div>
+   <div class="hcard quote reveal"><div class="q">“</div><div><blockquote>Velo replaced three tools and finally gave our teams one shared picture of what is happening.</blockquote><cite><b>Hannah Cole</b>Head of Operations, Oakline</cite></div></div>
+  </div>
+ </div>
+ <div class="wrap"><div class="logos"><div class="row" id="logoRow"></div></div></div>
+</section>
+
+<section class="scat">
+ <div class="wrap">
+  <h2 class="reveal">Work is scattered.</h2>
+  <p class="reveal">Most teams are not short on talent. They are slowed down because work lives across too many disconnected tools, channels and handoffs.</p>
+  <div class="stats">
+   <div class="stat reveal"><div class="k"><i></i>Time loss</div><div class="n"><small>&gt;</small><span data-count="80">0</span><small>%</small></div><p><b>80% of teams</b> use separate tools for docs, tasks and chat, which slows the whole team down.</p></div>
+   <div class="stat reveal"><div class="k"><i></i>Manual effort</div><div class="n"><span data-count="30">0</span><small>%</small></div><p>Teams spend <b>around 30% of their time</b> on status updates, handoffs and moving work between tools.</p></div>
+   <div class="stat reveal"><div class="k"><i></i>Tool overload</div><div class="n"><span data-count="12">0</span><small>+</small></div><p>The average growing team juggles <b>over 12 tools</b> for tasks, docs and communication.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="pin" id="pin">
+ <div class="stick">
+  <h2>Velo brings everything together, connecting <span data-w="1">people</span>, <span data-w="2">tasks</span> and <span data-w="3">workflows</span> into one fast, flexible workspace.</h2>
+  <div class="fl" data-p="1" style="left:7%;top:9%"><img src="/img/p1.jpg" alt="" width="150" height="120" style="width:150px;height:120px"></div>
+  <div class="fl mini" data-p="1" style="right:12%;top:8%;width:230px"><div class="mrow"><img src="/img/t2.jpg" alt=""><div><b>Ruth Mensah</b><small>ruth@kestrel.co</small></div><span class="tag">Member</span></div><div class="mrow"><img src="/img/t3.jpg" alt=""><div><b>Leo Barros</b><small>leo@kestrel.co</small></div><span class="tag y">Admin</span></div><div class="minput">@ru<span class="go"><svg><use href="#up"/></svg></span></div></div>
+  <div class="fl" data-p="1" style="right:6%;bottom:15%"><div style="position:relative"><img src="/img/p2.jpg" alt="" width="170" height="130" style="width:170px;height:130px"><div class="chips"><span>Team channels</span><span class="g">Announcements</span></div></div></div>
+  <div class="fl kpi" data-p="2" style="left:4%;bottom:20%"><b>72%<sup>↗</sup></b><p>Predicted increase in team throughput this quarter</p><span>Q3 2026</span></div>
+  <div class="fl mini" data-p="2" style="left:24%;bottom:9%;width:220px"><div class="minput" style="margin:0">Create with Velo<span class="go"><svg><use href="#up"/></svg></span></div></div>
+  <div class="fl mini" data-p="2" style="left:9%;top:12%;width:220px"><div class="trow" style="border:0;padding:4px 2px">Sprint review<span class="tag">Done</span></div><div class="trow" style="padding:8px 2px">Launch assets<span class="tag y">In progress</span></div><div class="trow" style="padding:8px 2px 2px">Client handover<span class="tag b">To do</span></div></div>
+  <div class="fl" data-p="3" style="left:12%;top:10%"><img src="/img/p3.jpg" alt="" width="150" height="120" style="width:150px;height:120px"></div>
+  <div class="fl mini tog" data-p="3" style="right:9%;top:12%"><svg width="14" height="14"><use href="#spark"/></svg>Velo AI workflows<span class="tg"></span></div>
+  <div class="fl prog" data-p="3" style="right:7%;bottom:22%"><div class="h"><svg><use href="#mark"/></svg>Velo AI</div><div class="b"><div>Setting up automation<span id="pct">60%</span></div><div class="bar"><i id="pbar"></i></div></div></div>
+  <div class="fl mini" data-p="3" style="left:36%;bottom:8%;width:230px"><div class="minput" style="margin:0"><span style="display:flex;gap:7px;align-items:center;color:var(--ink);font-weight:500"><svg width="13" height="13" style="color:#9b7cc9"><use href="#b6"/></svg>Post update to channel</span><span class="go"><svg><use href="#plus"/></svg></span></div></div>
+ </div>
+</section>
+
+<section class="sec" id="features">
+ <div class="wrap">
+  <div class="shead"><div><span class="pill reveal"><svg><use href="#bulb"/></svg>How Velo helps</span><h2 class="reveal">Work moves faster when everything stays connected.</h2></div><p class="reveal">Velo removes friction from everyday work with simple, flexible tools your team can shape around any process.</p></div>
+  <div class="bento">
+   <div class="reveal"><div class="cell a"><div class="mini tasks" id="tasks"><div class="top">In progress <i>3</i><span class="avs"><span style="background:#7d9aa4">S</span><span style="background:#00b37b">M</span><span style="background:#9b7cc9">T</span></span></div><div class="trow">Sprint planning call<span class="tag">Done</span></div><div class="trow">Marketing assets<span class="tag y">In progress</span></div><div class="trow">Developer handover<span class="tag b">To do</span></div></div></div><h4>Organised workspaces</h4><p>Create clear spaces for every project, so tasks and documents stay easy to manage and simple to find.</p></div>
+   <div class="reveal"><div class="cell b"><div class="steps" id="steps"><div class="step"><span class="ic" style="background:#111113;color:#fff"><svg><use href="#news"/></svg></span>Import sprint data<span class="x"><svg><use href="#trash"/></svg></span></div><div class="link"></div><div class="step"><span class="ic" style="background:#e3f9f1;color:#058a5f"><svg><use href="#plus"/></svg></span>Create sprint folder<span class="x"><svg><use href="#trash"/></svg></span></div><div class="link"></div><div class="step"><span class="ic" style="background:#efe9f8;color:#6e4fa3"><svg><use href="#b6"/></svg></span>Post update to channel<span class="x"><svg><use href="#trash"/></svg></span></div><span class="addb"><svg><use href="#plus"/></svg></span></div></div><h4>Shared views and collaboration</h4><p>Work together with shared pages and synced updates, so everyone stays aligned and informed in real time.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec dark frame">
+ <div class="wrap">
+  <div class="feat">
+   <div><h3 class="reveal">Simple workflow automation</h3><p class="reveal">Give your team tools that remove busywork and keep every process running the same way, every time.</p>
+    <ul class="checks reveal"><li><svg><use href="#ck"/></svg>Automate routine steps with flexible triggers and actions</li><li><svg><use href="#ck"/></svg>Connect your existing tools so information moves without manual handoffs</li><li><svg><use href="#ck"/></svg>Standardise how work gets done so nothing falls through the cracks</li></ul></div>
+   <div class="panel reveal"><div class="auto" id="auto"><div class="search"><svg><use href="#srch"/></svg>Search 1,000+ apps</div><div class="acard"><span class="src"><i style="background:#9b7cc9"></i>Chatterly</span><p>1. New request from design team</p></div><div class="link" style="height:18px;margin-top:0"></div><div class="acard dash"><span class="src"><svg width="11" height="11"><use href="#mark"/></svg>Velo</span><p>1. Create task from message</p></div></div></div>
+  </div>
+  <div class="feat rev">
+   <div class="panel reveal" style="background:radial-gradient(120% 100% at 70% 0%,#e3ebee,#b9c9ce 55%,#8fa5ac)"><div class="doc" id="doc"><div class="h">Quarterly planning notes <i>Q3</i><span>Ready</span></div><p>This quarter is about shipping fewer things and shipping them well. <mark>We are prioritising stability, clarity and real customer value</mark> over experiments.</p><div class="ln" style="width:92%"></div><div class="ln" style="width:70%"></div><div class="tags"><span>Strategy</span><span>Leadership</span><span>Roadmap</span></div></div></div>
+   <div><h3 class="reveal">Smart organisation and tagging</h3><p class="reveal">Keep everything structured and easy to find. No more digging through folders or asking where something lives.</p>
+    <ul class="checks reveal"><li><svg><use href="#ck"/></svg>Use flexible tags to group work your way</li><li><svg><use href="#ck"/></svg>Filter and surface exactly what you need in seconds</li><li><svg><use href="#ck"/></svg>Build one shared system that scales as your team grows</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="tsec">
+ <div class="wrap">
+  <span class="pill reveal"><svg><use href="#build"/></svg>Loved by growing teams</span>
+  <h2 class="reveal">Velo is trusted by teams that rely on momentum</h2>
+  <div class="tcar reveal" id="tcar"></div>
+  <div class="tdots" id="tdots"></div>
+ </div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+ <div class="wrap">
+  <div class="shead" style="grid-template-columns:1fr"><div><span class="pill reveal"><svg><use href="#chart"/></svg>The workflow</span><h2 class="reveal">How teams plan, execute and improve with Velo</h2></div></div>
+  <div class="wtabs reveal" id="wtabs">
+   <button class="wt on" data-i="0"><i></i><b>Plan with structure</b><p>From project timelines to daily tasks, Velo keeps your team organised and focused on what matters most.</p></button>
+   <button class="wt" data-i="1"><i></i><b>Execute together</b><p>Shared views, comments, owners and live updates keep everyone aligned, accountable and moving as one.</p></button>
+   <button class="wt" data-i="2"><i></i><b>Improve with insight</b><p>Spot bottlenecks early, track progress consistently and refine how you work over time, without heavy analytics.</p></button>
+  </div>
+  <div class="wimg reveal"><img src="/img/flow1.jpg" alt="Two colleagues planning at a table" class="on" loading="lazy"><img src="/img/flow2.jpg" alt="Colleagues working through tasks on a laptop" loading="lazy"><img src="/img/flow3.jpg" alt="Team reviewing progress by the window" loading="lazy">
+   <div class="note" id="note"><div class="tb"><span class="on">Notes</span><span>Tasks</span></div><div id="noteBody"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="imp" id="impact">
+ <div class="wrap"><div class="shead"><div><span class="pill reveal"><svg><use href="#target"/></svg>Our impact</span><h2 class="reveal">Real operational outcomes across growing teams</h2></div><p class="reveal">Teams using Velo report better alignment, faster delivery and measurable time saved across every department.</p></div></div>
+ <div class="imarq reveal"><div class="irow" id="irow"></div></div>
+</section>
+
+<section class="integ">
+ <div class="wrap"><span class="pill reveal"><svg><use href="#plug"/></svg>Integrations</span><h2 class="reveal">Velo works with the tools your team already uses</h2></div>
+ <div class="grid-ic reveal"><div class="grow" id="gr1"></div><div class="grow r" id="gr2"></div></div>
+</section>
+
+<section class="dark frame blog" id="blog">
+ <div class="wrap">
+  <div class="shead"><div><span class="pill reveal"><svg><use href="#news"/></svg>Blog</span><h2 class="reveal">Insights on building faster workflows for modern teams</h2></div><p class="reveal">Practical systems and coordination ideas that help teams stay focused and keep moving.</p></div>
+  <div class="bfeat reveal" data-post="0"><div class="im"><img src="/img/b0.jpg" alt="Man working at a desk by a large window" loading="lazy"></div><div class="tx"><small>Featured post</small><h3>Why busy teams still miss deadlines</h3><p>Activity and progress look the same from the outside, yet they lead to very different results. Here is how teams close the gap between motion and momentum.</p><span class="more">Read more <svg><use href="#chev"/></svg></span></div></div>
+  <div class="bgrid" id="bgrid"></div>
+ </div>
+</section>
+
+<section class="sec" id="faq">
+ <div class="wrap faq">
+  <div class="l"><span class="pill reveal"><svg><use href="#chat"/></svg>FAQ</span><h2 class="reveal">Common questions, straight answers</h2><p class="reveal">Have a question that is not covered here? Reach out and we will reply within one business day.</p><button class="btn btn-k reveal" data-demo>Contact us</button></div>
+  <div class="r reveal" id="qa"></div>
+ </div>
+</section>
+
+<section class="dark frame cta">
+ <svg class="shape" style="width:520px;height:520px;right:-120px;top:-60px;color:#fff"><use href="#mark"/></svg>
+ <div class="wrap">
+  <h2 class="reveal">Less tool switching.<br>More real progress.</h2>
+  <p class="reveal">Velo brings your team's work, knowledge and workflows into one place, so nothing falls through the cracks.</p>
+  <div class="reveal"><button class="btn btn-g" data-demo>Book your demo <svg><use href="#chev"/></svg></button></div>
+  <div class="notes reveal"><span><svg><use href="#card"/></svg>No commitment</span><span><svg><use href="#clock"/></svg>30 minute walkthrough</span></div>
+  <div class="fcard reveal">
+   <div class="ftop">
+    <svg class="fmark"><use href="#mark"/></svg>
+    <div class="fcol"><h6>Company</h6><a href="#top">Home</a><a href="#features">Features</a><a href="#blog">Blog</a><button data-demo>Contact</button></div>
+    <div class="fcol"><h6>Legal</h6><button data-legal="terms">Terms of service</button><button data-legal="privacy">Privacy policy</button></div>
+    <div class="fcol news"><h6>Newsletter</h6><form id="newsF" novalidate><input type="email" placeholder="Your email" aria-label="Your email" required><button class="s" aria-label="Subscribe"><svg><use href="#send"/></svg></button></form><small>One useful email a month. Unsubscribe any time.</small><div class="ok" id="newsOk">You are on the list. Thanks for subscribing.</div></div>
+   </div>
+   <div class="fmid"><h3>A modern workspace for fast, connected workflows</h3><button class="btn btn-k" data-demo>Get started</button></div>
+   <div class="fbot"><span>© 2026 Velo. All rights reserved.</span><span>Concept project by <a href="https://elementa-studio.vercel.app" target="_blank" rel="noopener">Elementa Studio</a></span><span class="soc" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.7 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.5 4.7H5.7z"/></svg></span><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span></span></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<div class="ov" id="ov"><div class="mod" id="mod" role="dialog" aria-modal="true"></div></div>
+<script src="/main.js"></script>
+</body>
+</html>
